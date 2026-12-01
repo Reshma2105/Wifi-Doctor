@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wi-Fi Doctor guide</title>
+<style>
+  body { font: 15px/1.6 "Segoe UI", system-ui, sans-serif; color: #101828; background: #f4f6fb; margin: 0; }
+  main { max-width: 860px; margin: 0 auto; padding: 28px 18px 60px; }
+  section { background: #fff; border: 1px solid #e4e7ef; border-radius: 14px; padding: 6px 22px 18px; margin-top: 18px; }
+  h2 { font-size: 18px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px 8px 0; border-bottom: 1px solid #e4e7ef; }
+  th { color: #667085; font-size: 13px; }
+  code { background: #eef0fe; border-radius: 4px; padding: 1px 6px; }
+  a { color: #3047ec; }
+  .wrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+<h1>Wi-Fi Doctor guide</h1>
+
+<section>
+<h2>Start it</h2>
+<ol>
+  <li>Right-click the zip and choose <b>Extract All</b>. Do not run files from inside the zip.</li>
+  <li>Double-click <code>setup.bat</code> once. It looks for Python, installs it if missing (internet needed), and runs a self-check.</li>
+  <li>Double-click <code>run.bat</code>. Your browser opens <code>http://localhost:8600</code>.</li>
+  <li>Keep the black window open while using the app. Close it to stop.</li>
+</ol>
+<p>Needs Windows 10 or 11 with a Wi-Fi adapter, connected to Wi-Fi.</p>
+</section>
+
+<section>
+<h2>If something goes wrong</h2>
+<div class="wrap"><table>
+<tr><th>Problem</th><th>Fix</th></tr>
+<tr><td>"Windows protected your PC"</td><td>This appears for scripts from a zip. If the zip came from your teammate, choose <b>More info</b>, then <b>Run anyway</b>.</td></tr>
+<tr><td>Scan finds nothing or fails</td><td>Settings, Privacy &amp; security, Location: turn on Location services and desktop app access.</td></tr>
+<tr><td>"Port 8600 is busy"</td><td>The app is already running. Open <code>http://localhost:8600</code>.</td></tr>
+<tr><td>Python installed but not found</td><td>Close the window and run <code>setup.bat</code> again.</td></tr>
+<tr><td>Values show as a dash</td><td>Check Wi-Fi is connected. The app expects Windows in English.</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>What each screen shows</h2>
+<div class="wrap"><table>
+<tr><th>Screen</th><th>What to do</th></tr>
+<tr><td>Overview</td><td>Watch signal and latency live. The top box names the most important finding.</td></tr>
+<tr><td>Connection path</td><td>Read the eight steps from your adapter to the internet.</td></tr>
+<tr><td>Channels</td><td>Press <b>Scan the air</b> to see nearby access points and where they overlap.</td></tr>
+<tr><td>Tests</td><td>Run the hop and DNS check, website timing, speed test and route trace. The speed test uses a lot of data.</td></tr>
+<tr><td>Devices</td><td>Neighbours your laptop has recently talked to.</td></tr>
+<tr><td>Event log</td><td>Type a location name in the sidebar, move around, compare. Turn Wi-Fi off and on to see a disconnect recorded.</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>Terms: radio and Wi-Fi</h2>
+<div class="wrap"><table>
+<tr><th>Term</th><th>Meaning</th><th>Read more</th></tr>
+<tr><td>SSID / BSSID</td><td>Network name / address of one access point radio.</td><td><a href="https://en.wikipedia.org/wiki/Service_set_(802.11_network)">Service set</a></td></tr>
+<tr><td>dBm, RSSI</td><td>Received signal power. Negative numbers; closer to 0 is stronger.</td><td><a href="https://en.wikipedia.org/wiki/DBm">dBm</a>, <a href="https://en.wikipedia.org/wiki/Received_signal_strength_indicator">RSSI</a></td></tr>
+<tr><td>SNR</td><td>Signal strength above background noise. This app cannot measure it.</td><td><a href="https://en.wikipedia.org/wiki/Signal-to-noise_ratio">SNR</a></td></tr>
+<tr><td>Band and channel</td><td>2.4, 5 or 6 GHz, split into numbered channels. On 2.4 GHz use 1, 6 or 11 to avoid overlap.</td><td><a href="https://en.wikipedia.org/wiki/List_of_WLAN_channels">WLAN channels</a></td></tr>
+<tr><td>802.11 generations</td><td>n is Wi-Fi 4, ac is Wi-Fi 5, ax is Wi-Fi 6, be is Wi-Fi 7.</td><td><a href="https://en.wikipedia.org/wiki/IEEE_802.11">IEEE 802.11</a></td></tr>
+<tr><td>Beacon</td><td>A frame an access point sends regularly to announce itself. Scans rely on these and probe responses.</td><td><a href="https://en.wikipedia.org/wiki/Beacon_frame">Beacon frame</a></td></tr>
+<tr><td>Link rate</td><td>Speed negotiated over the air. Real throughput is lower.</td><td><a href="https://en.wikipedia.org/wiki/Link_adaptation">Link adaptation</a></td></tr>
+<tr><td>WPA2 / WPA3</td><td>Wi-Fi security. WPA2 uses a 4-way handshake to create session keys.</td><td><a href="https://en.wikipedia.org/wiki/Wi-Fi_Protected_Access">WPA</a>, <a href="https://en.wikipedia.org/wiki/IEEE_802.11i-2004">802.11i</a></td></tr>
+<tr><td>Roaming</td><td>Moving from one access point to another on the same network.</td><td><a href="https://en.wikipedia.org/wiki/Roaming">Roaming</a></td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>Terms: addressing and protocols</h2>
+<div class="wrap"><table>
+<tr><th>Term</th><th>Meaning</th><th>Read more</th></tr>
+<tr><td>MAC address</td><td>Hardware address used on the local link.</td><td><a href="https://en.wikipedia.org/wiki/MAC_address">MAC address</a></td></tr>
+<tr><td>IP and subnet</td><td>Logical address; the mask splits it into network and device parts. /24 gives 254 usable hosts.</td><td><a href="https://en.wikipedia.org/wiki/Subnet">Subnet</a></td></tr>
+<tr><td>DHCP</td><td>Hands out addresses: Discover, Offer, Request, Acknowledge.</td><td><a href="https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol">DHCP</a></td></tr>
+<tr><td>Gateway</td><td>The router your laptop uses to leave its own subnet.</td><td><a href="https://en.wikipedia.org/wiki/Default_gateway">Default gateway</a></td></tr>
+<tr><td>ARP</td><td>Finds the MAC address belonging to an IPv4 address on the local link.</td><td><a href="https://en.wikipedia.org/wiki/Address_Resolution_Protocol">ARP</a></td></tr>
+<tr><td>DNS</td><td>Turns names into IP addresses, usually over UDP port 53.</td><td><a href="https://en.wikipedia.org/wiki/Domain_Name_System">DNS</a></td></tr>
+<tr><td>NAT</td><td>Lets many private addresses share a public one.</td><td><a href="https://en.wikipedia.org/wiki/Network_address_translation">NAT</a></td></tr>
+<tr><td>IPv6</td><td>128-bit addressing. fe80 addresses work only on the local link.</td><td><a href="https://en.wikipedia.org/wiki/IPv6">IPv6</a></td></tr>
+<tr><td>TCP vs UDP</td><td>TCP is connected and reliable (SYN, SYN-ACK, ACK). UDP just sends.</td><td><a href="https://en.wikipedia.org/wiki/Transmission_Control_Protocol">TCP</a>, <a href="https://en.wikipedia.org/wiki/User_Datagram_Protocol">UDP</a></td></tr>
+<tr><td>TLS</td><td>Encrypts the connection after TCP is set up.</td><td><a href="https://en.wikipedia.org/wiki/Transport_Layer_Security">TLS</a></td></tr>
+<tr><td>ICMP, ping</td><td>Echo request and reply. No port numbers.</td><td><a href="https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol">ICMP</a></td></tr>
+<tr><td>Traceroute</td><td>Raises the TTL one hop at a time to reveal each router.</td><td><a href="https://en.wikipedia.org/wiki/Traceroute">Traceroute</a></td></tr>
+<tr><td>Latency, jitter, loss</td><td>Delay, variation in delay, and replies that never arrive.</td><td><a href="https://en.wikipedia.org/wiki/Latency_(engineering)">Latency</a></td></tr>
+<tr><td>Bufferbloat</td><td>Delay that grows when queues fill during a download.</td><td><a href="https://en.wikipedia.org/wiki/Bufferbloat">Bufferbloat</a></td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>Worth knowing, though the app does not measure them</h2>
+<div class="wrap"><table>
+<tr><th>Term</th><th>Meaning</th><th>Read more</th></tr>
+<tr><td>QAM</td><td>How many bits each radio symbol carries.</td><td><a href="https://en.wikipedia.org/wiki/Quadrature_amplitude_modulation">QAM</a></td></tr>
+<tr><td>OFDMA</td><td>Splits a channel so several devices send at once (Wi-Fi 6).</td><td><a href="https://en.wikipedia.org/wiki/Orthogonal_frequency-division_multiple_access">OFDMA</a></td></tr>
+<tr><td>MIMO, beamforming</td><td>Several antennas carry more streams or aim the signal.</td><td><a href="https://en.wikipedia.org/wiki/MIMO">MIMO</a>, <a href="https://en.wikipedia.org/wiki/Beamforming">Beamforming</a></td></tr>
+<tr><td>MLO</td><td>One connection using several links at once (Wi-Fi 7).</td><td><a href="https://en.wikipedia.org/wiki/Wi-Fi_7">Wi-Fi 7</a></td></tr>
+<tr><td>DFS</td><td>Access points on some 5 GHz channels must move away from radar.</td><td><a href="https://en.wikipedia.org/wiki/Dynamic_frequency_selection">DFS</a></td></tr>
+<tr><td>VLAN</td><td>Separate logical networks on the same switches.</td><td><a href="https://en.wikipedia.org/wiki/VLAN">VLAN</a></td></tr>
+<tr><td>PoE</td><td>Power over the Ethernet cable, often used for access points.</td><td><a href="https://en.wikipedia.org/wiki/Power_over_Ethernet">PoE</a></td></tr>
+<tr><td>Switch vs router</td><td>A switch forwards by MAC inside a network; a router forwards by IP between networks.</td><td><a href="https://en.wikipedia.org/wiki/Network_switch">Switch</a>, <a href="https://en.wikipedia.org/wiki/Router_(computing)">Router</a></td></tr>
+<tr><td>OSI and TCP/IP models</td><td>Layered ways of describing a network.</td><td><a href="https://en.wikipedia.org/wiki/OSI_model">OSI model</a></td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>Limits and care</h2>
+<ul>
+  <li>The channel score is a rough estimate of overlap, and every network is drawn as 20 MHz wide.</li>
+  <li>The finding thresholds are rules of thumb chosen for this project.</li>
+  <li>Use it only on networks you are allowed to examine. Screenshots show network names and hardware addresses, including neighbours'.</li>
+</ul>
+<p><code>README.md</code> explains how the code is organised and gives credits.</p>
+</section>
+</main>
+</body>
+</html>

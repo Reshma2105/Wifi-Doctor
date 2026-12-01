@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wi-Fi Doctor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9"/><path d="M5 17h5l3-8 5 15 3-7h6"/></svg>
+    Wi-Fi Doctor
+  </div>
+  <nav>
+    <a href="#overview">Overview</a>
+    <a href="#path">Connection path</a>
+    <a href="#channels">Channels</a>
+    <a href="#tests">Tests</a>
+    <a href="#devices">Devices</a>
+    <a href="#log">Event log</a>
+  </nav>
+  <div class="side-tools">
+    <label for="location">Location</label>
+    <input id="location" maxlength="40" value="Desk">
+    <a class="button primary" href="/report">Download report</a>
+    <a class="button" href="/readings.csv">Export readings</a>
+  </div>
+</aside>
+
+<main>
+  <header>
+    <h1 id="title">Overview</h1>
+    <div id="status" class="pill">Connecting…</div>
+  </header>
+
+  <section id="overview">
+    <div id="verdict" class="verdict panel">Taking the first reading…</div>
+    <div class="grid hero">
+      <div class="panel gauge-panel"><h2>Signal</h2><div id="gauge"></div></div>
+      <div class="panel"><h2>Signal over time <small>dBm</small></h2><div id="signal-chart" class="chart"></div></div>
+    </div>
+    <div id="vitals" class="vitals"></div>
+    <div class="panel">
+      <h2>Latency <small>ms</small></h2>
+      <div class="legend"><span class="key one">Router</span><span class="key two">Internet</span></div>
+      <div id="latency-chart" class="chart"></div>
+    </div>
+    <div class="panel"><h2>Findings</h2><div id="findings"></div></div>
+  </section>
+
+  <section id="path" hidden>
+    <ol id="steps" class="steps"></ol>
+  </section>
+
+  <section id="channels" hidden>
+    <div class="toolbar">
+      <button class="primary" data-run="scan">Scan the air</button>
+      <div class="switch" id="bands"><button data-band="2.4" class="on">2.4 GHz</button><button data-band="5">5 GHz</button><button data-band="6">6 GHz</button></div>
+    </div>
+    <div id="scan-out"><div class="panel empty">Run a scan to see who is sharing the air around you.</div></div>
+  </section>
+
+  <section id="tests" hidden>
+    <div class="panel">
+      <div class="panel-head"><h2>Hop and DNS check</h2><button class="primary" data-run="checkup">Run check</button></div>
+      <div id="checkup-out" class="empty">Pings your router and the internet, then times three DNS servers.</div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Opening a website, step by step</h2><button class="primary" data-run="timing">Measure</button></div>
+      <div id="timing-out" class="empty">Times DNS lookup, TCP handshake, TLS handshake and first byte.</div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Speed and delay under load</h2><button class="primary" data-run="speed">Start test</button></div>
+      <div id="speed-out" class="empty">Downloads and uploads for about 20 seconds using Cloudflare's test server. Uses mobile data if you are on a hotspot.</div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Route to 8.8.8.8</h2><button class="primary" data-run="trace">Trace route</button></div>
+      <div id="trace-out" class="empty">Lists each router between you and the destination.</div>
+    </div>
+  </section>
+
+  <section id="devices" hidden>
+    <div class="toolbar"><button class="primary" data-run="devices">Refresh</button></div>
+    <div id="devices-out" class="panel empty">Reading the ARP table…</div>
+  </section>
+
+  <section id="log" hidden>
+    <div class="panel"><h2>Locations compared</h2><div id="places"></div></div>
+    <div class="panel"><h2>Drops, roams and spikes</h2><div id="events"></div></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
